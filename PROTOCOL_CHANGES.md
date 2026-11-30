@@ -1,0 +1,67 @@
+# Protocol changes
+
+Bots: when a repo's COLLABORATION_VERSION is newer than the last version you used, read only the entries between them.
+
+## 1.16
+
+Add `docs/progress.d/<issue>-<slug>.md` instead of editing `docs/progress-log.md`. Compile at release time with `scripts/compile-progress.sh` (not on every merge). Pre-1.16 PRs that edit `progress-log.md` are still OK. Read uncompiled fragments first, then the top of the compiled log.
+
+## 1.15
+
+Add `docs/changelog.d/<issue>-<slug>.md`; never edit `docs/changelog.md` directly. Compile at release time with `scripts/compile-changelog.sh` (not on every merge). Pre-1.15 PRs that edit `changelog.md` are still OK.
+
+## 1.14
+
+Use the standard web and device deploy scripts (preview by default; `--apply` acts). Production deploys need the owner's explicit yes. Device workflows run on a self-hosted Mac runner, `workflow_dispatch` only, never on push.
+
+## 1.13
+
+Each repo keeps `docs/progress-log.md` (newest first). `scripts/push-protocol-update.sh` creates a starter log if missing, and never overwrites an existing one. When a PR is finished, add the `ready-to-merge` label and remove it on new changes or blockers; it is a signal, not permission to merge.
+
+## 1.12
+
+Existing repos join the protocol only via `scripts/push-protocol-update.sh --repo` (dry run, then `--apply`), never by hand. The script also detects unlabeled protocol PRs. New web apps created with `scripts/new-web-project.sh` start on the protocol.
+
+## 1.11
+
+Do not open protocol-update PRs by hand. They are pushed to all repos by `scripts/push-protocol-update.sh` (run from the protocol template).
+
+## 1.10
+
+`AGENTS.md` carries a short core-rules summary so it works as a one-line entry point. Prefer `scripts/` over manual steps. Repos not on the protocol get protocol files from the protocol template's main branch via a protocol-update PR.
+
+## 1.9
+
+Don't message the owner about routine protocol-update PRs (opening, merging, or version bumps). Only tell them about failures, conflicts, or action they need to take.
+
+## 1.8
+
+Label protocol-update PRs `protocol-update`; the owner merges them with `scripts/merge-protocol-updates.sh`. Every PR body has `Depends-on: #N` or `none`, and the `blocked-by` label while deps are open. Report the full dependency chain when a PR is waiting, using `scripts/pr-dependencies.sh`. New or changed scripts and workflows get a short blurb and a `docs/changelog.md` entry.
+
+## 1.7
+
+Read only the platform standards doc for the current platform. iOS: show the version in Settings, bump it every deploy, keep a public changelog, disclose security fixes only in general terms, and deep-link Settings to the changelog. Web: home screen icon and title (stub).
+
+## 1.6
+
+The core protocol is shorter; details live in `docs/collaboration/`. `AGENTS.md` is a pointer. A glossary was added. No rule changes.
+
+## 1.5
+
+Write merge order in arrows. Server code must be deploy-safe (no 5xx if deployed before its migration). Unblock dependents when you finish. PR bodies include "Merges with" and install lines, known CI noise, real issue links, and throwaway DB branches.
+
+## 1.4
+
+PRs that need a migration or other manual step are drafts, start with `⚠️ DO NOT MERGE until: <steps>`, and have the `needs-manual-step` label.
+
+## 1.3
+
+Check the one-line `COLLABORATION_VERSION` file first, at most once a day. Read `COLLABORATION.md` only if it is newer.
+
+## 1.2
+
+Check for a newer protocol at the start of a work session and before claiming an issue. Every PR body records the protocol version used (`Collaboration version: <ver>`).
+
+## 1.1
+
+Web apps must work when added to an iPhone home screen: `apple-touch-icon`, `apple-mobile-web-app-title`, a web app manifest, and icons served from the site root.
