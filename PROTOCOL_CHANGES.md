@@ -2,6 +2,14 @@
 
 Bots: when a repo's COLLABORATION_VERSION is newer than the last version you used, read only the entries between them.
 
+## 1.18
+
+A warn-only GitHub Action (`.github/workflows/protocol-version-check.yml`, ubuntu-latest) compares the PR body's `Collaboration version:` line to the public `qiqstart/protocol-version` repo (raw `COLLABORATION_VERSION`, no token). Missing or older → a warning and job summary, not a failure (set `STRICT=true` later to fail). If the published version can't be read, it notices and passes. After a protocol bump, update this public repo by PR with a scrubbed `PROTOCOL_CHANGES.md`.
+
+## 1.17
+
+Every protocol bump must add an entry here (newest first, 1–4 plain lines on what a bot must now do differently). When a repo's `COLLABORATION_VERSION` is newer than the last version you used, read only the entries between them, then remember the new version.
+
 ## 1.16
 
 Add `docs/progress.d/<issue>-<slug>.md` instead of editing `docs/progress-log.md`. Compile at release time with `scripts/compile-progress.sh` (not on every merge). Pre-1.16 PRs that edit `progress-log.md` are still OK. Read uncompiled fragments first, then the top of the compiled log.
