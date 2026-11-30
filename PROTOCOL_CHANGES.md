@@ -2,6 +2,12 @@
 
 Bots: when a repo's COLLABORATION_VERSION is newer than the last version you used, read only the entries between them.
 
+## 1.19
+
+An agent may merge a protocol-update PR in its repo without asking (identify by the `protocol-update` label, or the PPU title `docs: protocol <ver> update (#N)` / branch `agent/<n>-protocol-<ver>`). Use the same guards and oldest-first order as `scripts/merge-protocol-updates.sh`. Do not close superseded PRs; never merge any other PR this way; don't report routine protocol merges.
+
+Before merging or starting heavy work, postpone if usage is about to run out (under ~10% of the included allowance). Actions: `gh api 'users/{username}/settings/billing/usage?year=YYYY&month=M'` (needs the `user` scope; Pro is $18/month ≈ 3,000 Linux minutes). If you can't check, don't block. Bot plan usage and Vercel: only if your environment can report remaining usage.
+
 ## 1.18
 
 A warn-only GitHub Action (`.github/workflows/protocol-version-check.yml`, ubuntu-latest) compares the PR body's `Collaboration version:` line to the public `qiqstart/protocol-version` repo (raw `COLLABORATION_VERSION`, no token). Missing or older → a warning and job summary, not a failure (set `STRICT=true` later to fail). If the published version can't be read, it notices and passes. After a protocol bump, update this public repo by PR with a scrubbed `PROTOCOL_CHANGES.md`.
